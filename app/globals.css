@@ -51,6 +51,8 @@ html {
   -moz-osx-font-smoothing: grayscale;
   scrollbar-width: none;
   background: var(--paper);
+  /* never let anything widen the page sideways on phones */
+  overflow-x: clip;
 }
 html::-webkit-scrollbar {
   display: none;
@@ -1448,6 +1450,8 @@ html.has-ink textarea {
   position: relative;
   z-index: 1;
   padding: var(--sec) var(--gut);
+  /* the "Harsha" name slides right on scroll; keep it inside the section */
+  overflow-x: clip;
 }
 .about__hello {
   position: relative;
@@ -2871,6 +2875,10 @@ body[data-menu="open"] ~ .dock {
   .about__photo {
     width: 62vw;
     margin-top: -0.18em;
+  }
+  .pintro__title {
+    /* scales with the screen so long words like "technologies" fit */
+    font-size: 12.5vw;
   }
   .about__name {
     margin-top: -0.36em;
