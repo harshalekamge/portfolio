@@ -143,7 +143,7 @@ export const projects: Project[] = [
     line: "My own studio's front door: fast, bright and built to win clients.",
     description:
       "The website for One Billion Labs, the software studio I founded in Colombo. Built with Astro and Lenis smooth scrolling, with a glowing gradient hero, a step-by-step process story and SEO tuned for search in Sri Lanka.",
-    tech: ["Astro", "TypeScript", "HTML / CSS", "Lenis", "On-page SEO", "Vercel"],
+    tech: ["Astro", "TypeScript", "HTML / CSS", "Lenis", "On-page SEO", "Vercel", "Git", "GitHub"],
     links: [live("https://www.onebillionlabs.com/"), gh("harshalekamge/ONE-BILLION-LABS")],
     note: "Private repo",
     image: "/images/work/one-billion-labs-desktop-1.webp",
@@ -168,7 +168,7 @@ export const projects: Project[] = [
     line: "A studio that prints itself in halftone.",
     description:
       "The website for Quintolink, the startup I co-founded for web development, UI/UX, custom software and apps. Hand-built in HTML, CSS and JavaScript with an animated halftone canvas, Lenis scrolling and local SEO for Sri Lanka.",
-    tech: ["JavaScript", "HTML / CSS", "Canvas", "Lenis", "On-page SEO", "Vercel", "Spaceship"],
+    tech: ["JavaScript", "HTML / CSS", "Canvas", "WebGL", "Lenis", "On-page SEO", "Vercel", "Spaceship", "Git", "GitHub"],
     links: [live("https://quintolink.com/"), gh("harshalekamge/quintolink-website")],
     note: "Private repo",
     image: "/images/work/quintolink-desktop-1.webp",
@@ -177,7 +177,8 @@ export const projects: Project[] = [
     height: 799,
     tone: "#0a0b14",
     shots: shots("quintolink", "Quintolink", [ONE, ONE]),
-  },  {
+  },
+  {
     slug: "drift-barber",
     title: "Drift Barber",
     group: "featured",
@@ -186,7 +187,7 @@ export const projects: Project[] = [
     line: "A barbershop you walk into, then deal out like a hand of cards.",
     description:
       "A scroll-driven website for Drift Barber in Rajagiriya and Negombo. Service tiles fly into a mosaic, a WebGL walk-in takes you onto the checkerboard floor, and the 14 services fan out as a deck of holographic cards you can filter and open. Plain HTML, CSS and JavaScript with GSAP, Flip and Lenis, plus a live open or closed badge in Sri Lanka time.",
-    tech: ["JavaScript", "HTML / CSS", "GSAP", "Lenis", "WebGL", "Vercel"],
+    tech: ["JavaScript", "HTML / CSS", "GSAP", "Lenis", "WebGL", "Vercel", "Git", "GitHub"],
     links: [live("https://driftbarber-website.vercel.app/"), gh("harshalekamge/driftbarber-website")],
     image: "/images/work/drift-barber-desktop-1.webp",
     imageAlt: "Drift Barber website: the Drift Barber wordmark over a mosaic of service tiles",
@@ -205,14 +206,15 @@ export const projects: Project[] = [
     line: "The eyes and hands of an accessible AI assistant: it sees the screen and clicks for you.",
     description:
       "My part of Kola, a multimodal AI assistant for accessible screen navigation. A YOLO11n model trained on an auto-labelled dataset finds 24 kinds of YouTube interface elements, OCR reads the text, and an executor moves the mouse to hover and click the element the user asked for, then checks the screen changed. On validation it scores 98.3% precision, 98.6% recall and 0.990 mAP50. Ships an ONNX model for a light 80 MB install and a browser extension that collects training data.",
-    tech: ["Python", "YOLO", "PyTorch", "ONNX Runtime", "EasyOCR", "Google Colab", "NumPy"],
+    tech: ["Python", "YOLO", "PyTorch", "ONNX Runtime", "EasyOCR", "Google Colab", "NumPy", "Git", "GitHub"],
     links: [gh("harshalekamge/kola-vision")],
     note: "Team research project · my module",
     image: "/images/work/kola-vision.webp",
     imageAlt: "Kola Vision: a wireframe screen with labelled detection boxes for the sidebar, search box, chips and video cards, beside its validation scores: 98.3% precision, 98.6% recall, 0.990 mAP50",
     width: 1600,
     height: 1000,
-  },  {
+  },
+  {
     slug: "saloon-velora",
     title: "Saloon Velora",
     group: "featured",
@@ -221,7 +223,7 @@ export const projects: Project[] = [
     line: "A salon site with real-time 3D and an AI beauty assistant.",
     description:
       "A premium salon website for a One Billion Labs client, built with React 19 and TypeScript. Real-time Three.js visuals, a gallery, a booking form and a Gemini-powered beauty assistant that answers questions in the salon's voice.",
-    tech: ["React", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Gemini", "Google AI Studio", "Vercel"],
+    tech: ["React", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Gemini", "Google AI Studio", "Vercel", "Git", "GitHub"],
     links: [live("https://saloon-velora.vercel.app/"), gh("harshalekamge/1B---Saloon-Velora")],
     image: "/images/work/saloon-velora-desktop-1.webp",
     imageAlt: "Saloon Velora website homepage with the headline 'Your Beauty Redefined'",
@@ -239,7 +241,7 @@ export const projects: Project[] = [
     line: "A luxury salon that wanted its website to feel like the chair.",
     description:
       "A luxury salon website for a One Billion Labs client, built with React and TypeScript: refined visuals, elegant serif typography, smooth interactions and an AI stylist that suggests looks with Gemini.",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Gemini", "Google AI Studio", "Vercel"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Gemini", "Google AI Studio", "Vercel", "Git", "GitHub"],
     links: [live("https://saloon-ceylonima.vercel.app/"), gh("harshalekamge/1B---Saloon-ceylonima")],
     image: "/images/work/saloon-ceylonima-desktop-1.webp",
     imageAlt: "Saloon Ceylonima website homepage with the headline 'Where Beauty Meets Mastery'",
@@ -257,7 +259,7 @@ export const projects: Project[] = [
     line: "Banquet halls, fine dining and events in Weliweriya, in ivory and gold.",
     description:
       "A multi-page website for White Palace Hotel & Banquets in Weliweriya, built for a One Billion Labs client: banquet halls for weddings and corporate events, the restaurant, a gallery, guest reviews and contact details with opening hours. React and TypeScript with React Router and a Tailwind theme of Playfair Display and Poppins.",
-    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "Google AI Studio", "Vercel"],
+    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "Google AI Studio", "Vercel", "Git", "GitHub"],
     links: [live("https://white-palace-hotel-banquets.vercel.app/"), gh("harshalekamge/WHITE-PALACE-HOTEL-BANQUETS")],
     image: "/images/work/white-palace-v2-desktop-1.webp",
     imageAlt: "White Palace Hotel & Banquets website hero: 'Where Every Moment is a Masterpiece'",
@@ -275,7 +277,7 @@ export const projects: Project[] = [
     line: "A wedding venue in Weliweriya, dressed in gold and ivory.",
     description:
       "A multi-page website for a banquet hall in Weliweriya: services, gallery, reviews, facilities and a dedicated accessibility page, with React Router, a gold-and-ivory design system and local SEO for wedding and event searches.",
-    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "On-page SEO", "Google AI Studio", "Vercel"],
+    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "On-page SEO", "Google AI Studio", "Vercel", "Git", "GitHub"],
     links: [live("https://mihirana.vercel.app/"), gh("harshalekamge/MIHIRNA-Banquet-Hall")],
     image: "/images/work/mihirna-banquet-hall-desktop-1.webp",
     imageAlt: "Mihirna Banquet Hall website hero: 'The Ultimate Venue For Your Grand Celebration' in white and gold",
@@ -293,7 +295,7 @@ export const projects: Project[] = [
     line: "Big bite on a tight budget: who paid, who owes.",
     description:
       "A mobile-first shared-expense tracker for two roommates. Log who paid and why, see running totals and who owes whom, and watch it sync between phones in real time through Firebase Firestore.",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Firebase", "Google AI Studio", "Vercel"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Firebase", "Google AI Studio", "Vercel", "Git", "GitHub"],
     links: [live("https://expense-tracker-lilac-delta-88.vercel.app/"), gh("harshalekamge/Megabite")],
     note: "Private repo",
     image: "/images/work/megabite.webp",
@@ -340,7 +342,7 @@ export const projects: Project[] = [
     line: "Bookings, resources, tickets and notifications for a whole campus, behind Google sign-in.",
     description:
       "A full-stack platform for running a university campus: resource catalogue, bookings, maintenance tickets and notifications. A Spring Boot REST API secured with Spring Security, Google OAuth 2.0 and JWT, five roles with an access matrix, Flyway migrations on PostgreSQL and Swagger docs; React + Material UI on the front.",
-    tech: ["Java", "Spring Boot", "Spring Security", "OAuth 2.0", "JWT", "PostgreSQL", "Flyway", "REST APIs", "Swagger / OpenAPI", "SQL", "React", "Vite", "Material UI"],
+    tech: ["Java", "Spring Boot", "Spring Security", "OAuth 2.0", "JWT", "PostgreSQL", "Flyway", "REST APIs", "Swagger / OpenAPI", "SQL", "React", "Vite", "Material UI", "Git", "GitHub"],
     links: [gh("harshalekamge/it3030-paf-2026-smart-campus-group183")],
     note: "Team project",
     image: "/images/work/smart-campus.webp",
@@ -358,7 +360,7 @@ export const projects: Project[] = [
     line: "Replacing the Record Room's paper logbooks with a digital trail back to the 1900s.",
     description:
       "Built during my internship at the Department of the Registrar of Companies: a system to track physical company files in the Record Room. Inventory by year, company and shelf, borrow and return workflows, overdue alerts and a lifetime audit trail per file. Spring Boot REST API on PostgreSQL (Neon), documented with OpenAPI.",
-    tech: ["Java", "Spring Boot", "PostgreSQL", "SQL", "REST APIs", "Swagger / OpenAPI", "Lombok"],
+    tech: ["Java", "Spring Boot", "PostgreSQL", "SQL", "REST APIs", "Swagger / OpenAPI", "Lombok", "Git", "GitHub"],
     links: [gh("harshalekamge/fts")],
     note: "Internal government tool · private repo",
     image: "/images/work/file-tracking-system.webp",
@@ -376,7 +378,7 @@ export const projects: Project[] = [
     line: "Every PC in the department, its specs, its place and everything plugged into it.",
     description:
       "An IT asset management system for the ICT Division of the Registrar of Companies. It records each PC, where it sits, its status and full hardware specification (CPU, RAM, storage, monitor, network), plus the monitors, UPS units and other equipment attached to it. Spring Boot REST API with Spring Security and OAuth 2.0 on PostgreSQL, documented with OpenAPI; a React + Material UI data grid with Formik and Yup forms for the specifications.",
-    tech: ["Java", "Spring Boot", "Spring Security", "OAuth 2.0", "PostgreSQL", "SQL", "REST APIs", "Swagger / OpenAPI", "Lombok", "React", "TypeScript", "Vite", "Material UI", "Formik", "Yup"],
+    tech: ["Java", "Spring Boot", "Spring Security", "OAuth 2.0", "PostgreSQL", "SQL", "REST APIs", "Swagger / OpenAPI", "Lombok", "React", "TypeScript", "Vite", "Material UI", "Formik", "Yup", "Git", "GitHub"],
     links: [gh("harshalekamge/ROC-IT-INVENTORY", "GitHub (API)"), gh("harshalekamge/inventoryfrontend", "GitHub (front end)")],
     note: "Internal government tool · private repo",
     image: "/images/work/roc-it-inventory.webp",
@@ -394,7 +396,7 @@ export const projects: Project[] = [
     line: "Standard comments for company registration officers, one click away.",
     description:
       "A production-ready system for the eROC (online company registration) team: superadmins, admins and staff manage standardised comments per form and level, search them instantly, edit locally before copying, and keep a floating tool window open beside their work. React + Tailwind on Express and Prisma, JWT auth with bcrypt, installable as a PWA. It grew out of my first prototype: an always-on-top Electron tool on Express and PostgreSQL, hardened with Zod validation and Helmet.",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Electron", "Node.js", "Express", "Prisma", "SQLite", "PostgreSQL", "SQL", "JWT", "REST APIs"],
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Electron", "Node.js", "Express", "Prisma", "SQLite", "PostgreSQL", "SQL", "JWT", "REST APIs", "Git", "GitHub"],
     links: [
       gh("harshalekamge/eROC-Centralized-Comment-Management-System-V2"),
       gh("harshalekamge/eROC-Centralized-Comment-Management-System-for-eROC-V1", "GitHub (v1)"),
@@ -415,7 +417,7 @@ export const projects: Project[] = [
     line: "Ink in WebGL, physics in the footer, and a lot of easing curves.",
     description:
       "The site you're on: Next.js with GSAP and Lenis for motion, a WebGL ink simulation, Matter.js physics, Supabase for the contact form and structured data for search.",
-    tech: ["Next.js", "React", "TypeScript", "GSAP", "Lenis", "WebGL", "Supabase", "On-page SEO", "Vercel"],
+    tech: ["Next.js", "React", "TypeScript", "GSAP", "Lenis", "WebGL", "Canvas", "Matter.js", "Supabase", "On-page SEO", "Vercel", "Git", "GitHub"],
     links: [live("https://www.harshalekamge.com/"), gh("harshalekamge/portfolio")],
     image: "/images/work/portfolio.webp",
     imageAlt: "The home page of this portfolio",
@@ -434,7 +436,7 @@ export const projects: Project[] = [
     line: "Spots abandoned carts and wins them back with the right offer.",
     description:
       "An e-commerce store that detects abandoned carts, sends tiered discounts and Gemini-written recovery emails, and recommends products with TF-IDF and cosine similarity. I worked on the recommendation engine, improving it with category-weighted TF-IDF.",
-    tech: ["Python", "Flask", "MySQL", "SQL", "Scikit-learn", "Gemini", "Bootstrap"],
+    tech: ["Python", "Flask", "MySQL", "SQL", "Scikit-learn", "Gemini", "Bootstrap", "Git", "GitHub"],
     links: [gh("ChanithW/Shopping_Cart_Recovery_AI_Project"), gh("ChanithW/Shopping-Cart-Recovery-AI-Wordpress", "GitHub (WordPress)")],
     note: "With ChanithW and team",
     image: "/images/work/cart-recovery-ai.webp",
@@ -452,7 +454,7 @@ export const projects: Project[] = [
     line: "Which offer will bring this shopper back? A model decides.",
     description:
       "A FastAPI service that predicts which offer an abandoning shopper is most likely to accept, from age, location, item and offer history. I compared Random Forest, Gradient Boosting, Logistic Regression, SVM and KNN before choosing the model.",
-    tech: ["Python", "FastAPI", "Scikit-learn", "Pandas", "NumPy"],
+    tech: ["Python", "FastAPI", "Scikit-learn", "Pandas", "NumPy", "Git", "GitHub"],
     links: [{ label: "GitHub", href: "https://github.com/ChanithW/IRWA_Project/tree/harsha" }],
     note: "With ChanithW and team",
     image: "/images/work/offer-suggestor.webp",
@@ -470,7 +472,7 @@ export const projects: Project[] = [
     line: "Flags orders likely to be cancelled before the kitchen starts cooking.",
     description:
       "A machine-learning model that predicts restaurant order cancellations from historical orders: cleaning, EDA, feature engineering, Random Forest and XGBoost models, and a Streamlit app to try it.",
-    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "XGBoost", "Matplotlib", "Seaborn", "Streamlit"],
+    tech: ["Python", "Pandas", "NumPy", "Scikit-learn", "XGBoost", "Matplotlib", "Seaborn", "Streamlit", "Git", "GitHub"],
     links: [gh("amashi2003/restaurant_orders_cancellation_prediction")],
     note: "With amashi2003 and team",
     image: "/images/work/restaurant-cancellations.webp",
@@ -488,7 +490,7 @@ export const projects: Project[] = [
     line: "Know your plastic footprint, then shrink it.",
     description:
       "A plastic-awareness platform for Sri Lanka: a footprint calculator, progress charts, reports as PDFs and email reminders. MERN stack with JWT auth, Chart.js and Recharts.",
-    tech: ["MERN stack", "React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS", "JavaScript"],
+    tech: ["MERN stack", "React", "Node.js", "Express", "MongoDB", "JWT", "Tailwind CSS", "JavaScript", "Git", "GitHub"],
     links: [gh("asjsolo/GreenCycle.lk")],
     note: "With asjsolo and team",
     image: "/images/work/greencycle.webp",
@@ -565,7 +567,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["Python", "Java", "C / C++", "JavaScript", "TypeScript", "SQL", "R", "HTML / CSS"] },
   {
     group: "Front-end",
-    items: ["React", "Next.js", "Astro", "Vite", "Vue.js", "Tailwind CSS", "Material UI", "Bootstrap", "React Router", "Formik", "Yup", "Electron", "Three.js", "WebGL", "Canvas", "GSAP", "Motion", "Lenis"],
+    items: ["React", "Next.js", "Astro", "Vite", "Vue.js", "Tailwind CSS", "Material UI", "Bootstrap", "React Router", "Formik", "Yup", "Electron", "Three.js", "WebGL", "Canvas", "GSAP", "Motion", "Lenis", "Matter.js"],
   },
   {
     group: "Back-end & APIs",

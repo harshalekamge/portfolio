@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { projects, skills } from "@/content/site";
 
-const nProjects = projects.filter((p) => p.group !== "featured").length;
+const nProjects = projects.length; // every project is listed on /projects
 const nSkills = skills.reduce((n, g) => n + g.items.length, 0);
 
 /**
