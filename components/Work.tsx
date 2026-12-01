@@ -45,6 +45,19 @@ function Shot({ p }: { p: P }) {
   if (p.shots) return <Devices p={p} />;
   const phone = p.frame === "phone";
   const screens = p.frame === "screens";
+  if (screens && p.wide)
+    return (
+      <span className="card__shot">
+        {/* desktop: every screen in one row across the card */}
+        <span className="card__float card__float--screens card__float--row">
+          <Image src={p.wide.src} alt={p.imageAlt ?? p.title} width={p.wide.width} height={p.wide.height} sizes="96vw" className="card__img" />
+        </span>
+        {/* phones: the two-row grid fits the tall card */}
+        <span className="card__float card__float--screens card__float--grid">
+          <Image src={p.image!} alt="" width={p.width} height={p.height} sizes="96vw" className="card__img" />
+        </span>
+      </span>
+    );
   return (
     <span className="card__shot">
       <span className={`card__float${phone ? " card__float--phone" : ""}${screens ? " card__float--screens" : ""}`}>

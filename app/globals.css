@@ -1712,6 +1712,12 @@ html.has-ink textarea {
 .card__float--screens {
   width: min(88cqw, 104cqh);
 }
+.card__float--row {
+  width: min(96cqw, 380cqh);
+}
+.card__float--grid {
+  display: none;
+}
 .card__float--screens .card__img {
   border-radius: 0;
   box-shadow: none;
@@ -3007,6 +3013,12 @@ body[data-menu="open"] ~ .dock {
   }
   .prow__shots > .prow__phone {
     flex: 0 0 52%;
+  }
+  .card__float--row {
+    display: none;
+  }
+  .card__float--grid {
+    display: block;
   }
   .card__tags i:nth-child(n + 4) {
     display: none;

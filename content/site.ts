@@ -112,6 +112,8 @@ export type Project = {
   frame?: "browser" | "phone" | "screens";
   /** Live-site screenshots: one or two desktop windows plus a phone. Shown instead of `image` when set. */
   shots?: { desktop: Shot[]; mobile?: Shot };
+  /** For frame "screens": a wide single-row version shown on desktop instead of `image`. */
+  wide?: { src: string; width: number; height: number };
 };
 
 const gh = (repo: string, label = "GitHub") => ({ label, href: `https://github.com/${repo}` });
@@ -319,6 +321,7 @@ export const projects: Project[] = [
     height: 2236,
     tone: "#1c1917",
     frame: "screens",
+    wide: { src: "/images/work/sole-mate-row.webp", width: 4690, height: 1070 },
   },
   /* ---------- engineering & research: the index ---------- */
   {
