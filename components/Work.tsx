@@ -9,7 +9,40 @@ import { setupGsap, isStill, finePointer, Spring } from "@/lib/motion";
 
 type P = (typeof projects)[number];
 
+function Browser({ src, alt, width, height, sizes, className = "" }: { src: string; alt: string; width: number; height: number; sizes: string; className?: string }) {
+  return (
+    <span className={`dev dev--browser ${className}`}>
+      <span className="card__browser" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      <Image src={src} alt={alt} width={width} height={height} sizes={sizes} className="dev__img" />
+    </span>
+  );
+}
+
+/** Live-site screenshots as devices: the main desktop window, an optional second one behind it, and a phone in front. */
+function Devices({ p }: { p: P }) {
+  const { desktop, mobile } = p.shots!;
+  const [main, back] = desktop;
+  return (
+    <span className="card__shot">
+      <span className={`devices${back ? " devices--two" : ""}${mobile ? "" : " devices--nophone"}`}>
+        {back && <Browser {...back} sizes="(max-width: 767px) 50vw, 36vw" className="dev--back" />}
+        <Browser {...main} sizes="(max-width: 767px) 70vw, 48vw" className="dev--main" />
+        {mobile && (
+          <span className="dev dev--phone">
+            <Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 767px) 30vw, 16vw" className="dev__img" />
+          </span>
+        )}
+      </span>
+    </span>
+  );
+}
+
 function Shot({ p }: { p: P }) {
+  if (p.shots) return <Devices p={p} />;
   const phone = p.frame === "phone";
   const screens = p.frame === "screens";
   return (
@@ -35,9 +68,17 @@ function Shot({ p }: { p: P }) {
   );
 }
 
+/** The picture opens the full write-up on /projects (screenshots, live site, code); the pills below go straight out. */
 function CardMedia({ p }: { p: P }) {
-  const extras = (
-    <>
+  return (
+    <a
+      className="card__media"
+      href={`/projects#project-${p.slug}`}
+      data-hover="[ View project → ]"
+      style={{ ["--tone" as string]: p.tone }}
+      aria-label={`${p.title}: project details`}
+    >
+      <Shot p={p} />
       <span className="card__kind mono">
         {p.kind} · {p.year}
       </span>
@@ -48,29 +89,6 @@ function CardMedia({ p }: { p: P }) {
           </i>
         ))}
       </span>
-    </>
-  );
-  const style = { ["--tone" as string]: p.tone };
-  if (!p.links.length)
-    return (
-      <div className="card__media" style={style}>
-        <Shot p={p} />
-        {extras}
-      </div>
-    );
-  const l = p.links[0];
-  return (
-    <a
-      className="card__media"
-      href={l.href}
-      target="_blank"
-      rel="noopener"
-      data-hover={`[ Visit ${l.label.toLowerCase()} ↗ ]`}
-      style={style}
-      aria-label={`${p.title}: open ${l.label.toLowerCase()} (new tab)`}
-    >
-      <Shot p={p} />
-      {extras}
     </a>
   );
 }

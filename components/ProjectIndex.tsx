@@ -3,6 +3,11 @@ import { projects, type Project } from "@/content/site";
 
 const groups: { key: Project["group"]; title: string; blurb: string }[] = [
   {
+    key: "featured",
+    title: "Websites & apps",
+    blurb: "Client websites, my own studios, apps and research. Open a row to see it on desktop and mobile, visit the live site or read the code.",
+  },
+  {
     key: "engineering",
     title: "Engineering & research",
     blurb: "Back-ends, data models and systems built for real users, where the work is in the code more than the pixels.",
@@ -14,9 +19,38 @@ const groups: { key: Project["group"]; title: string; blurb: string }[] = [
   },
 ];
 
-/** The rest of the work, as an index: one row per project, open a row for the full story. */
+/** Desktop windows and a phone in one row, all the same height. Each opens the full-size picture. */
+function Shots({ p }: { p: Project }) {
+  const { desktop, mobile } = p.shots!;
+  return (
+    <div className="prow__shots" style={{ ["--tone" as string]: p.tone ?? "#141210" }}>
+      {desktop.map((d) => (
+        // browser bar is ~18px on a ~1/0.625 ratio shot; 1.5 keeps heights level with the phone
+        <a key={d.src} href={d.src} target="_blank" rel="noopener" style={{ ["--ar" as string]: 1.5 }} aria-label={`${d.alt} (full size)`}>
+          <span className="dev dev--browser">
+            <span className="card__browser" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <Image src={d.src} alt={d.alt} width={d.width} height={d.height} sizes="(max-width: 760px) 92vw, 40vw" className="dev__img" />
+          </span>
+        </a>
+      ))}
+      {mobile && (
+        <a className="prow__phone" href={mobile.src} target="_blank" rel="noopener" style={{ ["--ar" as string]: 0.475 }} aria-label={`${mobile.alt} (full size)`}>
+          <span className="dev dev--phone">
+            <Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 760px) 50vw, 14vw" className="dev__img" />
+          </span>
+        </a>
+      )}
+    </div>
+  );
+}
+
+/** Every project, as an index: one row per project, open a row for the full story. */
 export default function ProjectIndex() {
-  const numbered = new Map(projects.filter((p) => p.group !== "featured").map((p, i) => [p.slug, i + 1]));
+  const numbered = new Map(groups.flatMap((g) => projects.filter((p) => p.group === g.key)).map((p, i) => [p.slug, i + 1]));
   return (
     <div className="pindex">
       {groups.map((g) => {
@@ -67,7 +101,9 @@ export default function ProjectIndex() {
                             </a>
                           ))}
                         </p>
-                        {p.image && (
+                        {p.shots ? (
+                          <Shots p={p} />
+                        ) : p.image && (
                           <figure className="prow__shot" style={{ ["--tone" as string]: p.tone ?? "#141210" }}>
                             <Image
                               src={p.image}

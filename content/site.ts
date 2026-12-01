@@ -86,6 +86,9 @@ export const statement =
 
 export type ProjectLink = { label: string; href: string };
 
+/** One screenshot. Desktop shots are 16:10 (a 1440×900 window), mobile shots a 390×844 phone. */
+export type Shot = { src: string; alt: string; width: number; height: number };
+
 export type Project = {
   slug: string;
   title: string;
@@ -107,12 +110,28 @@ export type Project = {
   tone?: string;
   /** browser: a screenshot under a browser bar · phone: one phone screen · screens: a transparent strip of phone mockups */
   frame?: "browser" | "phone" | "screens";
+  /** Live-site screenshots: one or two desktop windows plus a phone. Shown instead of `image` when set. */
+  shots?: { desktop: Shot[]; mobile?: Shot };
 };
 
 const gh = (repo: string, label = "GitHub") => ({ label, href: `https://github.com/${repo}` });
+const live = (href: string) => ({ label: "Live site", href });
+
+/** Screenshots in /images/work: <slug>-desktop-1.webp, <slug>-desktop-2.webp, <slug>-mobile.webp */
+const shots = (slug: string, name: string, desktop: [number, number][], mobile: string | false = `/images/work/${slug}-mobile.webp`) => ({
+  desktop: desktop.map(([width, height], i) => ({
+    src: `/images/work/${slug}-desktop-${i + 1}.webp`,
+    alt: `${name} website on a desktop screen${i ? ", further down the page" : ""}`,
+    width,
+    height,
+  })),
+  ...(mobile ? { mobile: { src: mobile, alt: `${name} on a phone`, width: 731, height: 1583 } } : {}),
+});
+const TALL: [number, number] = [1568, 980];
+const ONE: [number, number] = [1278, 799];
 
 export const projects: Project[] = [
-  /* ---------- UI / UX: big cards with screenshots ---------- */
+  /* ---------- featured: big cards with live-site screenshots ---------- */
   {
     slug: "one-billion-labs",
     title: "One Billion Labs",
@@ -123,12 +142,14 @@ export const projects: Project[] = [
     description:
       "The website for One Billion Labs, the software studio I founded in Colombo. Built with Astro and Lenis smooth scrolling, with a glowing gradient hero, a step-by-step process story and SEO tuned for search in Sri Lanka.",
     tech: ["Astro", "TypeScript", "HTML / CSS", "Lenis", "On-page SEO", "Vercel"],
-    links: [{ label: "Live site", href: "https://www.onebillionlabs.com/" }],
-    image: "/images/work/one-billion-labs.webp",
+    links: [live("https://www.onebillionlabs.com/"), gh("harshalekamge/ONE-BILLION-LABS")],
+    note: "Private repo",
+    image: "/images/work/one-billion-labs-desktop-1.webp",
     imageAlt: "One Billion Labs website hero: a purple, cyan and pink gradient behind the words One Billion Labs",
-    width: 1600,
-    height: 1000,
+    width: 1278,
+    height: 799,
     tone: "#3b1d8f",
+    shots: shots("one-billion-labs", "One Billion Labs", [ONE]),
   },
   {
     slug: "quintolink",
@@ -140,12 +161,30 @@ export const projects: Project[] = [
     description:
       "The website for Quintolink, the startup I co-founded for web development, UI/UX, custom software and apps. Hand-built in HTML, CSS and JavaScript with an animated halftone canvas, Lenis scrolling and local SEO for Sri Lanka.",
     tech: ["JavaScript", "HTML / CSS", "Canvas", "Lenis", "On-page SEO", "Vercel", "Spaceship"],
-    links: [{ label: "Live site", href: "https://quintolink.com/" }],
+    links: [live("https://quintolink.com/"), gh("harshalekamge/quintolink-website")],
+    note: "Private repo",
     image: "/images/work/quintolink.webp",
     imageAlt: "Quintolink website hero with the word Quinto, a halftone gear graphic and green and black panels",
     width: 1600,
     height: 1000,
     tone: "#0a0b14",
+  },  {
+    slug: "drift-barber",
+    title: "Drift Barber",
+    group: "featured",
+    kind: "Website · Client",
+    year: "2026",
+    line: "A barbershop you walk into, then deal out like a hand of cards.",
+    description:
+      "A scroll-driven website for Drift Barber in Rajagiriya and Negombo. Service tiles fly into a mosaic, a WebGL walk-in takes you onto the checkerboard floor, and the 14 services fan out as a deck of holographic cards you can filter and open. Plain HTML, CSS and JavaScript with GSAP, Flip and Lenis, plus a live open or closed badge in Sri Lanka time.",
+    tech: ["JavaScript", "HTML / CSS", "GSAP", "Lenis", "WebGL", "Vercel"],
+    links: [live("https://driftbarber-website.vercel.app/"), gh("harshalekamge/driftbarber-website")],
+    image: "/images/work/drift-barber-desktop-1.webp",
+    imageAlt: "Drift Barber website: the Drift Barber wordmark over a mosaic of service tiles",
+    width: 1568,
+    height: 980,
+    tone: "#26204f",
+    shots: shots("drift-barber", "Drift Barber", [TALL, ONE]),
   },
   {
     slug: "kola-vision",
@@ -164,8 +203,7 @@ export const projects: Project[] = [
     imageAlt: "Kola Vision: a wireframe screen with labelled detection boxes for the sidebar, search box, chips and video cards, beside its validation scores: 98.3% precision, 98.6% recall, 0.990 mAP50",
     width: 1600,
     height: 1000,
-  },
-  {
+  },  {
     slug: "saloon-velora",
     title: "Saloon Velora",
     group: "featured",
@@ -174,13 +212,14 @@ export const projects: Project[] = [
     line: "A salon site with real-time 3D and an AI beauty assistant.",
     description:
       "A premium salon website for a One Billion Labs client, built with React 19 and TypeScript. Real-time Three.js visuals, a gallery, a booking form and a Gemini-powered beauty assistant that answers questions in the salon's voice.",
-    tech: ["React", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Gemini", "Google AI Studio", "Firebase"],
-    links: [{ label: "Live site", href: "https://testsaloonvelora.web.app/" }],
-    image: "/images/work/saloon-velora.webp",
+    tech: ["React", "TypeScript", "Vite", "Three.js", "Tailwind CSS", "Gemini", "Google AI Studio", "Vercel"],
+    links: [live("https://saloon-velora.vercel.app/"), gh("harshalekamge/1B---Saloon-Velora")],
+    image: "/images/work/saloon-velora-desktop-1.webp",
     imageAlt: "Saloon Velora website homepage with the headline 'Your Beauty Redefined'",
-    width: 1813,
-    height: 850,
+    width: 1568,
+    height: 980,
     tone: "#7a2335",
+    shots: shots("saloon-velora", "Saloon Velora", [TALL, TALL]),
   },
   {
     slug: "saloon-ceylonima",
@@ -190,14 +229,33 @@ export const projects: Project[] = [
     year: "2026",
     line: "A luxury salon that wanted its website to feel like the chair.",
     description:
-      "A luxury salon website for a One Billion Labs client, built with React and TypeScript: refined visuals, elegant serif typography, smooth interactions and an AI stylist that suggests looks with Gemini. Hosted on Firebase.",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Gemini", "Google AI Studio", "Firebase"],
-    links: [{ label: "Live site", href: "https://testsaloonceylonima.web.app/" }],
-    image: "/images/work/saloon-ceylonima.webp",
-    imageAlt: "Saloon Ceylonima website homepage with the headline 'Crafting Beauty with Passion & Precision'",
-    width: 1626,
-    height: 810,
+      "A luxury salon website for a One Billion Labs client, built with React and TypeScript: refined visuals, elegant serif typography, smooth interactions and an AI stylist that suggests looks with Gemini.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Gemini", "Google AI Studio", "Vercel"],
+    links: [live("https://saloon-ceylonima.vercel.app/"), gh("harshalekamge/1B---Saloon-ceylonima")],
+    image: "/images/work/saloon-ceylonima-desktop-1.webp",
+    imageAlt: "Saloon Ceylonima website homepage with the headline 'Where Beauty Meets Mastery'",
+    width: 1568,
+    height: 980,
     tone: "#6b1f2a",
+    shots: shots("saloon-ceylonima", "Saloon Ceylonima", [TALL, TALL]),
+  },
+  {
+    slug: "white-palace",
+    title: "White Palace Hotel & Banquets",
+    group: "featured",
+    kind: "Website · Client",
+    year: "2026",
+    line: "Banquet halls, fine dining and events in Weliweriya, in ivory and gold.",
+    description:
+      "A multi-page website for White Palace Hotel & Banquets in Weliweriya, built for a One Billion Labs client: banquet halls for weddings and corporate events, the restaurant, a gallery, guest reviews and contact details with opening hours. React and TypeScript with React Router and a Tailwind theme of Playfair Display and Poppins.",
+    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "Google AI Studio", "Vercel"],
+    links: [live("https://white-palace-hotel-banquets.vercel.app/"), gh("harshalekamge/WHITE-PALACE-HOTEL-BANQUETS")],
+    image: "/images/work/white-palace-desktop-1.webp",
+    imageAlt: "White Palace Hotel & Banquets website hero: 'Elegance, Luxury, and Unforgettable Moments'",
+    width: 1568,
+    height: 980,
+    tone: "#3a2f22",
+    shots: shots("white-palace", "White Palace Hotel & Banquets", [TALL, TALL]),
   },
   {
     slug: "mihirna-banquet-hall",
@@ -208,14 +266,14 @@ export const projects: Project[] = [
     line: "A wedding venue in Weliweriya, dressed in gold and ivory.",
     description:
       "A multi-page website for a banquet hall in Weliweriya: services, gallery, reviews, facilities and a dedicated accessibility page, with React Router, a gold-and-ivory design system and local SEO for wedding and event searches.",
-    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "On-page SEO", "Google AI Studio"],
-    links: [],
-    note: "Client work · private repo",
-    image: "/images/work/mihirna-banquet-hall.webp",
+    tech: ["React", "TypeScript", "Vite", "React Router", "Tailwind CSS", "On-page SEO", "Google AI Studio", "Vercel"],
+    links: [live("https://mihirana.vercel.app/"), gh("harshalekamge/MIHIRNA-Banquet-Hall")],
+    image: "/images/work/mihirna-banquet-hall-desktop-1.webp",
     imageAlt: "Mihirna Banquet Hall website hero: 'The Ultimate Venue For Your Grand Celebration' in white and gold",
-    width: 1600,
-    height: 1000,
+    width: 1568,
+    height: 980,
     tone: "#2a1d12",
+    shots: shots("mihirna-banquet-hall", "Mihirna Banquet Hall", [TALL, TALL]),
   },
   {
     slug: "megabite",
@@ -226,15 +284,18 @@ export const projects: Project[] = [
     line: "Big bite on a tight budget: who paid, who owes.",
     description:
       "A mobile-first shared-expense tracker for two roommates. Log who paid and why, see running totals and who owes whom, and watch it sync between phones in real time through Firebase Firestore.",
-    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Firebase", "Google AI Studio"],
-    links: [],
-    note: "Personal project · private repo",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Firebase", "Google AI Studio", "Vercel"],
+    links: [live("https://expense-tracker-lilac-delta-88.vercel.app/"), gh("harshalekamge/Megabite")],
+    note: "Private repo",
     image: "/images/work/megabite.webp",
     imageAlt: "Megabite app on a phone: totals for M and B, an add-expense form and a list of shared expenses",
     width: 645,
     height: 1398,
     tone: "#0f766e",
-    frame: "phone",
+    shots: {
+      ...shots("megabite", "Megabite", [ONE], false),
+      mobile: { src: "/images/work/megabite.webp", alt: "Megabite on a phone with shared expenses logged", width: 645, height: 1398 },
+    },
   },
   {
     slug: "sales-shoe-mart",
@@ -258,7 +319,6 @@ export const projects: Project[] = [
     tone: "#1c1917",
     frame: "screens",
   },
-
   /* ---------- engineering & research: the index ---------- */
   {
     slug: "smart-campus",
@@ -289,7 +349,7 @@ export const projects: Project[] = [
     description:
       "Built during my internship at the Department of the Registrar of Companies: a system to track physical company files in the Record Room. Inventory by year, company and shelf, borrow and return workflows, overdue alerts and a lifetime audit trail per file. Spring Boot REST API on PostgreSQL (Neon), documented with OpenAPI.",
     tech: ["Java", "Spring Boot", "PostgreSQL", "SQL", "REST APIs", "Swagger / OpenAPI", "Lombok"],
-    links: [],
+    links: [gh("harshalekamge/fts")],
     note: "Internal government tool · private repo",
     image: "/images/work/file-tracking-system.webp",
     imageAlt: "File Tracking System API documentation listing the company, file and loan endpoints",
@@ -307,7 +367,7 @@ export const projects: Project[] = [
     description:
       "An IT asset management system for the ICT Division of the Registrar of Companies. It records each PC, where it sits, its status and full hardware specification (CPU, RAM, storage, monitor, network), plus the monitors, UPS units and other equipment attached to it. Spring Boot REST API with Spring Security and OAuth 2.0 on PostgreSQL, documented with OpenAPI; a React + Material UI data grid with Formik and Yup forms for the specifications.",
     tech: ["Java", "Spring Boot", "Spring Security", "OAuth 2.0", "PostgreSQL", "SQL", "REST APIs", "Swagger / OpenAPI", "Lombok", "React", "TypeScript", "Vite", "Material UI", "Formik", "Yup"],
-    links: [],
+    links: [gh("harshalekamge/ROC-IT-INVENTORY", "GitHub (API)"), gh("harshalekamge/inventoryfrontend", "GitHub (front end)")],
     note: "Internal government tool · private repo",
     image: "/images/work/roc-it-inventory.webp",
     imageAlt: "ROC IT Inventory PC Specifications page: an edit form for one PC and a data grid of PCs with OS, CPU and RAM",
@@ -325,7 +385,10 @@ export const projects: Project[] = [
     description:
       "A production-ready system for the eROC (online company registration) team: superadmins, admins and staff manage standardised comments per form and level, search them instantly, edit locally before copying, and keep a floating tool window open beside their work. React + Tailwind on Express and Prisma, JWT auth with bcrypt, installable as a PWA. It grew out of my first prototype: an always-on-top Electron tool on Express and PostgreSQL, hardened with Zod validation and Helmet.",
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Motion", "Electron", "Node.js", "Express", "Prisma", "SQLite", "PostgreSQL", "SQL", "JWT", "REST APIs"],
-    links: [],
+    links: [
+      gh("harshalekamge/eROC-Centralized-Comment-Management-System-V2"),
+      gh("harshalekamge/eROC-Centralized-Comment-Management-System-for-eROC-V1", "GitHub (v1)"),
+    ],
     note: "Internal government tool · private repo",
     image: "/images/work/eroc-ccms.webp",
     imageAlt: "eROC Comment Management System staff dashboard: filters by form and comment cards ready to copy",
@@ -343,7 +406,7 @@ export const projects: Project[] = [
     description:
       "The site you're on: Next.js with GSAP and Lenis for motion, a WebGL ink simulation, Matter.js physics, Supabase for the contact form and structured data for search.",
     tech: ["Next.js", "React", "TypeScript", "GSAP", "Lenis", "WebGL", "Supabase", "On-page SEO", "Vercel"],
-    links: [gh("harshalekamge/portfolio")],
+    links: [live("https://www.harshalekamge.com/"), gh("harshalekamge/portfolio")],
     image: "/images/work/portfolio.webp",
     imageAlt: "The home page of this portfolio",
     width: 1600,
@@ -362,7 +425,7 @@ export const projects: Project[] = [
     description:
       "An e-commerce store that detects abandoned carts, sends tiered discounts and Gemini-written recovery emails, and recommends products with TF-IDF and cosine similarity. I worked on the recommendation engine, improving it with category-weighted TF-IDF.",
     tech: ["Python", "Flask", "MySQL", "SQL", "Scikit-learn", "Gemini", "Bootstrap"],
-    links: [gh("ChanithW/Shopping_Cart_Recovery_AI_Project")],
+    links: [gh("ChanithW/Shopping_Cart_Recovery_AI_Project"), gh("ChanithW/Shopping-Cart-Recovery-AI-Wordpress", "GitHub (WordPress)")],
     note: "With ChanithW and team",
     image: "/images/work/cart-recovery-ai.webp",
     imageAlt: "Shopping Cart Recovery admin dashboard with totals and a table of abandoned carts",

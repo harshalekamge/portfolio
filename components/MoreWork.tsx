@@ -7,9 +7,9 @@ export default function MoreWork() {
   const rows = [
     {
       href: "/projects",
-      title: "More projects",
-      sub: "Engineering, research & collaborations",
-      count: more.length,
+      title: "All projects",
+      sub: "Screenshots, live sites & code for every project",
+      count: projects.length,
       names: more.slice(0, 4).map((p) => p.title),
     },
     {
