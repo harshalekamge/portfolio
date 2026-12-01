@@ -9,9 +9,16 @@ import { setupGsap, isStill, finePointer, Spring } from "@/lib/motion";
 
 type P = (typeof projects)[number];
 
+/* On desktop the devices sit in one row of equal height that fills the card. Each item's width/height ratio
+   (--ar) includes its frame: the browser bar is 4.5% of the row height, the phone bezel 1.2% on each side. */
+const BAR = 0.045;
+const BEZEL = 0.012;
+const browserAr = (w: number, h: number) => (w / h) * (1 - BAR);
+const phoneAr = (w: number, h: number) => (w / h) * (1 - 2 * BEZEL) + 2 * BEZEL;
+
 function Browser({ src, alt, width, height, sizes, className = "" }: { src: string; alt: string; width: number; height: number; sizes: string; className?: string }) {
   return (
-    <span className={`dev dev--browser ${className}`}>
+    <span className={`dev dev--browser ${className}`} style={{ ["--ar" as string]: browserAr(width, height) }}>
       <span className="card__browser" aria-hidden="true">
         <i />
         <i />
@@ -26,13 +33,17 @@ function Browser({ src, alt, width, height, sizes, className = "" }: { src: stri
 function Devices({ p }: { p: P }) {
   const { desktop, mobile } = p.shots!;
   const [main, back] = desktop;
+  const ars = [...desktop.map((d) => browserAr(d.width, d.height)), ...(mobile ? [phoneAr(mobile.width, mobile.height)] : [])];
   return (
     <span className="card__shot">
-      <span className={`devices${back ? " devices--two" : ""}${mobile ? "" : " devices--nophone"}`}>
-        {back && <Browser {...back} sizes="(max-width: 767px) 50vw, 36vw" className="dev--back" />}
-        <Browser {...main} sizes="(max-width: 767px) 70vw, 48vw" className="dev--main" />
+      <span
+        className={`devices${back ? " devices--two" : ""}${mobile ? "" : " devices--nophone"}`}
+        style={{ ["--sum" as string]: ars.reduce((a, b) => a + b, 0), ["--n" as string]: ars.length }}
+      >
+        {back && <Browser {...back} sizes="(max-width: 767px) 50vw, 42vw" className="dev--back" />}
+        <Browser {...main} sizes="(max-width: 767px) 70vw, 42vw" className="dev--main" />
         {mobile && (
-          <span className="dev dev--phone">
+          <span className="dev dev--phone" style={{ ["--ar" as string]: phoneAr(mobile.width, mobile.height) }}>
             <Image src={mobile.src} alt={mobile.alt} width={mobile.width} height={mobile.height} sizes="(max-width: 767px) 30vw, 16vw" className="dev__img" />
           </span>
         )}

@@ -1808,6 +1808,66 @@ html.has-ink textarea {
   transform: translateY(calc(-2.5 * var(--u))) rotate(1.5deg);
 }
 
+/* desktop: one row of equal height that spans the card, like a strip of screens */
+@media (min-width: 768px) {
+  .devices,
+  .devices--two,
+  .devices--nophone {
+    --g: 2.4cqw;
+    --h: min(84cqh, calc((95cqw - (var(--n) - 1) * var(--g)) / var(--sum)));
+    display: flex;
+    align-items: center;
+    gap: var(--g);
+    width: auto;
+    height: auto;
+  }
+  .devices .dev,
+  .devices--two .dev--main {
+    position: relative;
+    inset: auto;
+    width: calc(var(--ar) * var(--h));
+    flex: none;
+  }
+  .devices .dev--main {
+    order: 1;
+    transform: translateY(calc(var(--h) * -0.04));
+  }
+  .devices .dev--back {
+    order: 2;
+    transform: translateY(calc(var(--h) * 0.04));
+  }
+  .devices .dev--phone {
+    order: 3;
+    padding: calc(var(--h) * 0.012);
+    border-radius: calc(var(--h) * 0.075);
+  }
+  .devices .dev--phone .dev__img {
+    border-radius: calc(var(--h) * 0.063);
+  }
+  .devices .dev--browser {
+    border-radius: calc(var(--h) * 0.018);
+    box-shadow: 0 calc(var(--h) * 0.05) calc(var(--h) * 0.09) calc(var(--h) * -0.02) rgba(0, 0, 0, 0.55);
+  }
+  .devices .dev--browser .card__browser {
+    height: calc(var(--h) * 0.045);
+    padding: 0 calc(var(--h) * 0.018);
+    gap: calc(var(--h) * 0.009);
+  }
+  .devices .dev--browser .card__browser i {
+    width: calc(var(--h) * 0.011);
+    height: calc(var(--h) * 0.011);
+  }
+  .card__media:hover .devices .dev--main {
+    transform: translateY(calc(var(--h) * -0.06));
+  }
+  .card__media:hover .devices .dev--back {
+    transform: translateY(calc(var(--h) * 0.02));
+  }
+  .card__media:hover .devices .dev--phone {
+    transform: translateY(calc(var(--h) * -0.03)) rotate(1.5deg);
+  }
+}
+
 /* the same screenshots, laid out flat in an open row on /projects: every item gets the same height */
 .prow__shots {
   grid-column: 2 / span 10;

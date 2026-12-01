@@ -151,7 +151,7 @@ export const projects: Project[] = [
     width: 1278,
     height: 799,
     tone: "#3b1d8f",
-    shots: shots("one-billion-labs", "One Billion Labs", [ONE]),
+    shots: shots("one-billion-labs", "One Billion Labs", [ONE, ONE]),
   },
   {
     slug: "quintolink",
