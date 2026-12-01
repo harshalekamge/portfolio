@@ -151,7 +151,13 @@ export const projects: Project[] = [
     width: 1278,
     height: 799,
     tone: "#3b1d8f",
-    shots: shots("one-billion-labs", "One Billion Labs", [ONE, ONE]),
+    shots: {
+      ...shots("one-billion-labs", "One Billion Labs", [ONE]),
+      desktop: [
+        ...shots("one-billion-labs", "One Billion Labs", [ONE]).desktop,
+        { src: "/images/work/one-billion-labs-insights.webp", alt: "One Billion Labs website: the Notes & insights articles section", width: 1278, height: 799 },
+      ],
+    },
   },
   {
     slug: "quintolink",
