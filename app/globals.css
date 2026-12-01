@@ -1710,7 +1710,7 @@ html.has-ink textarea {
 }
 /* a strip of transparent phone mockups: wider than a screenshot, no browser bar or box */
 .card__float--screens {
-  width: min(88cqw, 250cqh);
+  width: min(88cqw, 104cqh);
 }
 .card__float--screens .card__img {
   border-radius: 0;
